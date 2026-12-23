@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/mie_ayam_ndeso_halaman_pembeli/code.html", "permanent": false },
+    { "source": "/admin-login/LoginAdmin.html", "destination": "/mie_ayam_ndeso_login_admin/code.html", "permanent": false },
+    { "source": "/admin-dashboard/DashboardAdmin.html", "destination": "/mie_ayam_ndeso_dashboard_admin/code.html", "permanent": false },
+    { "source": "/customer-storefront/HalamanPembeli.html", "destination": "/mie_ayam_ndeso_halaman_pembeli/code.html", "permanent": false }
+  ]
+}
