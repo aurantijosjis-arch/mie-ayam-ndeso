@@ -480,7 +480,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Slide-Over Cart & Checkout Drawer -->
     <div id="cart-backdrop" hidden onclick="toggleCart(false)" class="fixed inset-0 z-40 bg-light-on-surface/40 transition-opacity duration-surface-enter"></div>
-    <aside id="cart-drawer" aria-label="Keranjang Pesanan" class="fixed top-0 right-0 z-50 w-full max-w-md min-h-[1024px] max-h-[1024px] bg-light-surface-container-lowest border-l border-light-outline-variant shadow-xl transform translate-x-full transition-transform duration-surface-enter ease-surface-enter flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen|||max-h-[1024px]===max-h-screen">
+    <aside id="cart-drawer" aria-label="Keranjang Pesanan" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-light-surface-container-lowest border-l border-light-outline-variant shadow-xl transform translate-x-full transition-transform duration-surface-enter ease-surface-enter flex flex-col">
       <div class="px-6 py-5 border-b border-light-outline-variant flex items-center justify-between gap-4">
         <div class="flex items-center gap-2.5">
           <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">receipt_long</span>
@@ -570,7 +570,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div id="store-closed-notice" hidden class="rounded bg-light-error-container text-light-on-error-container px-4 py-2.5 font-body text-label-lg text-center">
           Warung sedang tutup sementara. Pesanan belum dapat dikirim.
         </div>
-        <button id="checkout-submit-btn" type="submit" form="checkout-form" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-3.5 font-body text-label-lg shadow-sm transition-transform duration-state-change hover:bg-light-primary-container active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+        <div id="checkout-error-notice" hidden class="rounded bg-light-error-container text-light-on-error-container px-4 py-2 text-center font-body text-label-sm">
+          Mohon isi Nama Lengkap Anda terlebih dahulu.
+        </div>
+        <button id="checkout-submit-btn" type="button" onclick="handleCheckoutSubmit()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-3.5 font-body text-label-lg shadow-sm transition-transform duration-state-change hover:bg-light-primary-container active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
           <span data-design-text-token="label-lg">Kirim Pesanan Sekarang</span>
         </button>
@@ -655,7 +658,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script data-stitch-original-script="8f708b07f8a64690===../../images/hero_mie_ayam.jpg|||071db31293faa95b===../../images/mie_ayam_bakso.jpg|||86e8a5b4a6d4d000===../../images/mie_ayam_jamur.jpg|||6594da81efa92532===../../images/mie_ayam_ceker.jpg|||d706860ba5471ce8===../../images/mie_ayam_rica.jpg|||ecb8c10756152ee2===../../images/es_teh_jumbo.jpg|||f9d3e4cf4ee55bff===../../images/es_jeruk_peras.jpg|||ecb5b08bb18aca91===../../images/es_kopi_gula_aren.jpg|||071db31293faa95b===../../images/mie_ayam_bakso.jpg">
+  <script data-stitch-original-script="122871490b7e68a9===../../images/hero_mie_ayam.jpg|||071db31293faa95b===../../images/mie_ayam_bakso.jpg|||1115839316825a7a===../../images/mie_ayam_jamur.jpg|||6594da81efa92532===../../images/mie_ayam_ceker.jpg|||9e4b3ca690622328===../../images/mie_ayam_rica.jpg|||df66e00cc3c4452f===../../images/es_teh_jumbo.jpg|||9079de59f7d76076===../../images/es_jeruk_peras.jpg|||641e08e4acfbc219===../../images/es_kopi_gula_aren.jpg|||071db31293faa95b===../../images/mie_ayam_bakso.jpg">
     // Konfigurasi Supabase (aktif untuk sinkronisasi pesanan & status warung)
     const SUPABASE_CONFIG = {
       url: 'https://lodvhjwqzawbktkdtvxy.supabase.co',
@@ -688,7 +691,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         badge: 'Favorit',
         featured: true,
         available: true,
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDGzeHa1q3RD4s_vcv5u1Rw4HMtWIu_83mwfI8VFrh3POaxxcTo4IHmZ5MtYyAbZJdG2m-dQO-MJZ8UR7ahx9GVjVs7WcwT4_IZkspVgOkZyFawyEphqp1dZciW_GkQaMHZq99Ubv4aEXrPT5zBuAaRoyD9rMXaho1kUqvJvnCBmf1YbRrCVI2p05yLG9f3hm5NxkEbci9TxGEcyt-n0ovrYsQS9ex7Ks_5bplS_zLb7yXJY2b4qqQ',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrByWc5os0HIbEMcTmfvvfa-7yqod6gwNi972-vfyiOJb07AaGjETJ9FIK8-V9KFDosfhk4qJMsLI9sKiru1Y_ZQvGYctal6WnSa9IE8Jf416IIPy0J6nAFXZzG3sJ_Ym5LgZ-DPp2ToHFZvgrPA_lWfk1a2XpiHdpPxkBSPhnz-4ZTJ9vC76CppfFpueUdkrmawLPRwWtb-fnVukJOs3-oiehRX-ZEqEnpTbgd6z1I121xOQeBqjSY',
         desc: 'Mie telur kenyal racikan sendiri dengan topping ayam kecap manis gurih, sawi hijau, dan pangsit rebus.'
       },
       {
@@ -710,7 +713,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         badge: 'Spesial',
         featured: true,
         available: true,
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBXeGD-reVzneisKU5XaeFsOxLaYTYnyFggKJTWlaQUPpdxORDn5jBJeXFB8zSQ7sytKREMS_AoorVm93-YSZ6J-RZ2dBkGbVjn_McUWetsayWsD0yM54W39_ZxR_AH9YQETSNksImkyn61oLBp8KRTisWOffis0OhywRKGJNeH3_7FPChnNPxn2PyscDMZJlwAnoQv-MOQ8pgw3ylk0rQy5ew66oJZovnYxDBvaJobrfjYJcP98VGD5Q',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCIUk1KTDOvR2MuhdT3FveWEa18BURc9h2JQhWsn2m4KBt7bfKxEumJbAJNA72L3DvSBLN04x6Ec5t1BWUNoex3sJrgX9CupN8lEtQskU884ZWnVxVcTdoGVghloUcrtWtm960PY3vkvm0bVBBsCyDP7ugifRjdP8r3HIBbxbXZUfsn7AHDX6Qp2nHLtMhoVXiQkJWl6ekNY1pU2t_4vhsII5PrKz93uErH_Psa3BvNbnhowf1GJJsGEA',
         desc: 'Tumisan ayam cincang dan irisan jamur shiitake harum dengan minyak wijen khas ndeso.'
       },
       {
@@ -732,7 +735,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         badge: 'Pedas Nampol',
         featured: true,
         available: true,
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBjWup_7cR5UzvSr06YnTy3c0dVruQEJAvRltkJEtWGrjld2dHpZZ2Oi05VrQz5NzBJ-gLEAaWvD5g960lfBNw2JSKgsm4yqWefK_dakiFlev5y5aW3Vn7H_RJ7of2ZND-P9r3zVS4AD96DzK3Oe4DA2ZJfXCc_hINljOjNriH-3s-qDmYLrXOyyVEn9zyctPYGp6OSW4RoQ0-i_nr0-3xz-EQHQDs0oaBr06yWnQLIky8XLCfUV20',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCr9rH8LK87_gYoyUacANc_FHc8Rs5V8FwtyPsgvx9vH36GuYMT3DlrgFx5QhiJAW6q2PA75UD47RVM7mDWz4uhC80EGte6yWIZ6K8sPeKn3_h3wevr9Pzbenumrw0Q8sivn3cYu_CDW2VPUQHx3wisVzNzOsX_SLUGRGQlqO5G_Pha1SbK-6WwFfs7ppzniowz_ZkEHVKbF3dWU5Np8PdhRzevtwVKAZyZ-42zo-NSL7AiL7XO6UU',
         desc: 'Ayam cincang dimasak dengan cabai rawit merah dan daun jeruk wangi bagi pencinta pedas.'
       },
       {
@@ -743,7 +746,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         badge: 'Segar',
         featured: true,
         available: true,
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrD8BsIgfRuHXDxSq-n4sYA0YeVvNUpSX2LbwoPKZOf9XnBXTSpHAWE3nJp12vmjtMeAB0jPMsVR41V8FP6XISeeXe55vUY3dDW-vyVGumxGOLMMALXtL29x8d7Do5xaC6ovtsUP_KcGne3dNV7e3r2_cNwQqAwvT0IrG1tLopDquDjHhPvGcMic3EB-mGhbQ27LMA77w9FJNn3Vxu0EaEPjUckOXpOD9Uy6K751WMcnPVFYm2LQ',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBc5LwonzEOpJzJCE0oeuPb5La---kjzNFKJR6WFD2Nvi-kVeC4C5NA4Kt7A30U2m9RR90sM4jt3nLl2cX2faYbHdu4nIFmdtZoCUewDUADv6jrmmpapLhocDuWHIBv3fNqzomcW1r1LUn1VW_c3P8SQEY2Vq-hirb0__LzkUh7aAs18lwPRyDuJSyEevYtuATty_uFKvzltvsTDcSQT15Ugy4BJgI4Cni1HsJQzZp4qp4tbU2V',
         desc: 'Teh tubruk melati seduhan pekat dengan gula tebu asli dalam gelas ukuran jumbo.'
       },
       {
@@ -754,7 +757,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         badge: 'Vitamin C',
         featured: false,
         available: true,
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrAVflC2gvQDEDFjfCWWwoQOiSJXsY9_YxGPFg_p5fX4TGgIiC7RuilUdgy9nZR9odYvHZEWOyoxvHXtBO8FzCYUSSBnvJYa7gAIbjV6ppjAYFPNFZeGF6qblytwcXzQGfpMqB9gF-d9T_d4j-ddHd0wxmcsDmrkePAu5ejAKN10Qa6CIVZfSMwmQXm1ZhseX4gFtxKv6thJ4LPRRMc3ZjVH00yORrgEbvcqoi-RvZtRsm7A-q5NRWDapQ',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCuPLlcL9ACeVpeaKZd4uVj1f6WoZWctQMDiF7FaezrPIse8XVahY4Vly4TT43SrmWy5Ev8jsOxCYjdtk_wMHFNsU0S4PMZ6lvW7lV6FdkJC_0aLwu-fdTO4Tt6PpZgU7qAkzcgSTyx3lp0qLgjv9VSe1ZiWRQGycj0Ly8xLvmy3tPkLGOJjNjcCrfW38fIj-zKlqbMIEJNM_v1OMvIWiomVsjRvH_pUcjxis2McVwWcYKEFK2IkVUMlA',
         desc: 'Perasan jeruk pontianak segar tanpa pemanis buatan, pas untuk menetralkan rasa gurih.'
       },
       {
@@ -765,7 +768,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         badge: 'Lagi Hit',
         featured: true,
         available: true,
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCJu3vLU87I1EX64Gov_Z_nyat6mUi2mVwK2O3V09An_7zANXlSuvh9yimlTmyrhGIdghEWWy8eAevCbh_otgLOVn1X9JoWPr-5WmDAWWUbdoEl316-J1KbCtOHcMm2jg8ZzmmN-VN9Bd5YCdVGS60D9SavlZ9aV8JX_9tPwbz_8EW4bK5Rv4cxsSVt-1FRWqynlO2tT7JW5n8RExz741aFPA0b0ckgCT1i2rTZmhBWjD4UTUyzxiu4OwO3iQ',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDbuvg0w-NYzxHKxAgrQxklAz5oEtJ67tQ5uinZ-lSeSe7mjzl54X0lgwQ9vxzG67ESw8CWxCnUea_K7mugBa_uxykONXxhKnJJwwcVG6-2Ap0k3v0d8MpjMwTlvfLGm8cdOUX3v3RXG_325xMU2uLaGdMZxPu6JMzHaKH512AFt0Yi6yKTRMmN-EHOQiF1tXH9epembKFdfSxt4bs4dlYLaUDrsQ7t262n3EJoHQG8wlSpAEMDgrASAWXFdw',
         desc: 'Espresso house-blend berpadu susu segar creamy dan sirup gula aren karamel.'
       },
       {
@@ -818,6 +821,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       } catch (e) {}
     }
 
+    function resolveImagePath(path) {
+      const clean = String(path || '').trim();
+      if (!clean) return '';
+      if (clean.startsWith('../../images/') && !window.location.pathname.includes('/screens/')) {
+        return clean.replace('../../images/', 'images/');
+      }
+      return clean;
+    }
+
     function renderFeatured() {
       const wrap = document.getElementById('featured-carousel');
       const featured = loadMenuItems().filter(m => m.featured && m.available !== false);
@@ -825,7 +837,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <article class="snap-start shrink-0 w-72 sm:w-80 rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 flex flex-col justify-between group">
           <div>
             <div class="relative h-44 overflow-hidden bg-light-surface-container-low">
-              <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition-transform duration-card-hover group-hover:scale-105">
+              <img src="${resolveImagePath(item.image)}" onerror="if(this.getAttribute('src').includes('../../images/')) this.src=this.getAttribute('src').replace('../../images/','images/')" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover transition-transform duration-card-hover group-hover:scale-105">
               <span class="absolute top-3 left-3 rounded-full bg-light-secondary text-light-on-secondary px-3 py-1 font-body text-label-sm shadow-sm">${item.badge}</span>
             </div>
             <div class="p-4 flex flex-col gap-1.5">
@@ -890,7 +902,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         >
           <div>
             <div class="relative h-48 overflow-hidden bg-light-surface-container-low">
-              <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition-transform duration-card-hover group-hover:scale-105">
+              <img src="${resolveImagePath(item.image)}" onerror="if(this.getAttribute('src').includes('../../images/')) this.src=this.getAttribute('src').replace('../../images/','images/')" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover transition-transform duration-card-hover group-hover:scale-105">
               <span class="absolute top-3 left-3 rounded-full bg-light-surface-container-lowest/95 text-light-secondary border border-light-outline-variant px-3 py-1 font-body text-label-sm">${isAvailable ? item.badge : 'Stok Habis'}</span>
             </div>
             <div class="p-5 flex flex-col gap-2">
@@ -1200,8 +1212,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('order-tracker-bar').hidden = true;
     }
 
+    function handleCheckoutSubmit() {
+      const nameInput = document.getElementById('cust-name');
+      const errBox = document.getElementById('checkout-error-notice');
+      if (!nameInput.value.trim()) {
+        if (errBox) errBox.hidden = false;
+        nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        nameInput.focus();
+        return;
+      }
+      if (errBox) errBox.hidden = true;
+      submitOrder();
+    }
+
     async function submitOrder(e) {
-      e.preventDefault();
+      if (e && e.preventDefault) e.preventDefault();
       if (cartItems.length === 0) return;
 
       const items = cartItems.map(c => ({
