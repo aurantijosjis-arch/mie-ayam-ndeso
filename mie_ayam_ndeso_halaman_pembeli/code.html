@@ -480,8 +480,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Slide-Over Cart & Checkout Drawer -->
     <div id="cart-backdrop" hidden onclick="toggleCart(false)" class="fixed inset-0 z-40 bg-light-on-surface/40 transition-opacity duration-surface-enter"></div>
-    <aside id="cart-drawer" aria-label="Keranjang Pesanan" class="fixed inset-y-0 right-0 z-50 w-full max-w-md h-[1024px] max-h-[1024px] bg-light-surface-container-lowest border-l border-light-outline-variant shadow-xl transform translate-x-full transition-transform duration-surface-enter ease-surface-enter flex flex-col" data-stitch-vh="h-[1024px]===h-[100dvh]|||max-h-[1024px]===max-h-[100dvh]">
-      <div class="px-6 py-5 border-b border-light-outline-variant flex items-center justify-between gap-4">
+    <aside id="cart-drawer" aria-label="Keranjang Pesanan" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-light-surface-container-lowest border-l border-light-outline-variant shadow-xl transform translate-x-full transition-transform duration-surface-enter ease-surface-enter flex flex-col">
+      <div class="shrink-0 px-6 py-5 border-b border-light-outline-variant flex items-center justify-between gap-4">
         <div class="flex items-center gap-2.5">
           <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">receipt_long</span>
           <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Pesanan Anda</h2>
@@ -491,8 +491,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </button>
       </div>
 
-      <!-- Cart Items & Form -->
-      <div class="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
+      <!-- Cart Items, Form & Checkout Footer (all inside scrollable body so mobile Safari bar never clips the pay button) -->
+      <div class="flex-1 min-h-0 overflow-y-auto p-6 pb-28 sm:pb-6 flex flex-col gap-6">
         <div id="cart-empty-state" class="py-12 flex flex-col items-center text-center gap-3">
           <span class="material-symbols-outlined text-display-lg text-light-outline" aria-hidden="true">ramen_dining</span>
           <p class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Keranjang masih kosong</p>
@@ -559,24 +559,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             Pesan Lagi
           </button>
         </div>
-      </div>
 
-      <!-- Drawer Footer -->
-      <div id="cart-footer" hidden class="p-6 border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-4">
-        <div class="flex items-center justify-between">
-          <span class="font-body text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Total Pembayaran</span>
-          <span id="cart-total-price" class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">Rp 0</span>
+        <!-- Drawer Footer (Total & Submit Button) -->
+        <div id="cart-footer" hidden class="mt-auto p-5 rounded-lg border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Total Pembayaran</span>
+            <span id="cart-total-price" class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">Rp 0</span>
+          </div>
+          <div id="store-closed-notice" hidden class="rounded bg-light-error-container text-light-on-error-container px-4 py-2.5 font-body text-label-lg text-center">
+            Warung sedang tutup sementara. Pesanan belum dapat dikirim.
+          </div>
+          <div id="checkout-error-notice" hidden class="rounded bg-light-error-container text-light-on-error-container px-4 py-2 text-center font-body text-label-sm">
+            Mohon isi Nama Lengkap Anda terlebih dahulu.
+          </div>
+          <button id="checkout-submit-btn" type="button" onclick="handleCheckoutSubmit()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-3.5 font-body text-label-lg shadow-sm transition-transform duration-state-change hover:bg-light-primary-container active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg">Kirim Pesanan Sekarang</span>
+          </button>
         </div>
-        <div id="store-closed-notice" hidden class="rounded bg-light-error-container text-light-on-error-container px-4 py-2.5 font-body text-label-lg text-center">
-          Warung sedang tutup sementara. Pesanan belum dapat dikirim.
-        </div>
-        <div id="checkout-error-notice" hidden class="rounded bg-light-error-container text-light-on-error-container px-4 py-2 text-center font-body text-label-sm">
-          Mohon isi Nama Lengkap Anda terlebih dahulu.
-        </div>
-        <button id="checkout-submit-btn" type="button" onclick="handleCheckoutSubmit()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-3.5 font-body text-label-lg shadow-sm transition-transform duration-state-change hover:bg-light-primary-container active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
-          <span data-design-text-token="label-lg">Kirim Pesanan Sekarang</span>
-        </button>
       </div>
     </aside>
 
@@ -671,7 +671,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script data-stitch-original-script="122871490b7e68a9===../../images/hero_mie_ayam.jpg|||071db31293faa95b===../../images/mie_ayam_bakso.jpg|||1115839316825a7a===../../images/mie_ayam_jamur.jpg|||6594da81efa92532===../../images/mie_ayam_ceker.jpg|||9e4b3ca690622328===../../images/mie_ayam_rica.jpg|||df66e00cc3c4452f===../../images/es_teh_jumbo.jpg|||9079de59f7d76076===../../images/es_jeruk_peras.jpg|||641e08e4acfbc219===../../images/es_kopi_gula_aren.jpg|||071db31293faa95b===../../images/mie_ayam_bakso.jpg">
+  <script data-stitch-original-script="122871490b7e68a9===../../images/hero_mie_ayam.jpg|||9916544c44623f5d===../../images/mie_ayam_bakso.jpg|||1115839316825a7a===../../images/mie_ayam_jamur.jpg|||99abed40a60ecc89===../../images/mie_ayam_ceker.jpg|||b56f949f3091b453===../../images/mie_ayam_rica.jpg|||df66e00cc3c4452f===../../images/es_teh_jumbo.jpg|||3b4bc7021bc8c7ef===../../images/es_jeruk_peras.jpg|||df177fb0cbfbdb5d===../../images/es_kopi_gula_aren.jpg|||9916544c44623f5d===../../images/mie_ayam_bakso.jpg">
     // Konfigurasi Supabase (aktif untuk sinkronisasi pesanan & status warung)
     const SUPABASE_CONFIG = {
       url: 'https://lodvhjwqzawbktkdtvxy.supabase.co',
@@ -715,7 +715,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         badge: 'Terlaris',
         featured: true,
         available: true,
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBhjJHyqviz5WPoo4ubP6sJjqd4ZYf6WMbTKlD5K5FhCM2V3D4lJ_VkVJLRDAIPx4cYaWMhHXMSDUxKY6svjg9-rkIl-mcNkEaJCY-N0IuZoIjKLV2W8PB9-7zktyQiYITDkwGT2jlApdKrCFOkKS4bQlUZTt5PblXiumdbQz7QVLtIzG_y32FLuAPxb15anJn-3cdcpQxn6ReJhNUL4bHcAMJ4hE5MNCyIzHzWe6g8EGoiqeL2RoU9Ig',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBs8LuXjuFAQlQzn3wppwGXmUn2q3q2bBxvltpSnjdVEG7ugQw0tmUTG-WO5HgQC8Qd46Nni9AYBQFTibuQ-wFUpltIpIBbewfKEpodEivCVYiOXlSdszRMqClt29RDZlxofB6dChLqLRJxdh_zOdNqT3UqOjLBCF0Nkr2BpetAYp8AP7WF8kPezb1dyZuBD83xsd9Z2Ov24_cXfxFmTGGzz9UI_Mji8Pdzc4mFIGVdinCzGuVntPSJVA',
         desc: 'Perpaduan mie ayam gurih dengan dua butir bakso daging sapi urat yang kenyal dan kaldu hangat.'
       },
       {
@@ -737,7 +737,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         badge: 'Andalan',
         featured: false,
         available: true,
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBqAB9iGsiC79Pr-1xSaAmITKwN1T9wK7vPnTKwG9Y6t3e1YnVisBf2Cc_jWFVseb2q-xUF-sPvmOZRnTvuBC17-8JZfQFUyPm5uRnicFbmR7QsF0LzmzBiXLJXQGGajbwHJAZ1WcTYs5GDDPIaHWEO68TMiJKy-MOWz51Iw30V7wrzGN5Y-fVQbPs-UiYsMGgbaucqud9zmAMd_MZ3SMm5dImWjgg6DfuYte2QPYXmkRrswFsn3UHx',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDz7zxlHeZmGS_-eoWoQihY6dWRDlET5F1pp9JNog8tgUvcKO__Ws83hm8n16xdwFrELOQ52KgdyYMcxDSVaeFVSrM35eCB-LXGEOy8QchU1raYJTU2SXxNb6E-bd-Da2FKRC-JwQzzOLpsOX5eWmuW1JPDD2CHwQk_r8pMJBw0eSHxFi7N7j2OFpAm_nHEN-2uzronjk714bfku-Y2x5PpSafhz9eZhNWnpVavkH3IRBPNJM_T2FMf',
         desc: 'Ceker ayam presto berbumbu kecap rempah yang lembut di lidah, disajikan bersama mie ayam lengkap.'
       },
       {
@@ -748,7 +748,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         badge: 'Pedas Nampol',
         featured: true,
         available: true,
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCr9rH8LK87_gYoyUacANc_FHc8Rs5V8FwtyPsgvx9vH36GuYMT3DlrgFx5QhiJAW6q2PA75UD47RVM7mDWz4uhC80EGte6yWIZ6K8sPeKn3_h3wevr9Pzbenumrw0Q8sivn3cYu_CDW2VPUQHx3wisVzNzOsX_SLUGRGQlqO5G_Pha1SbK-6WwFfs7ppzniowz_ZkEHVKbF3dWU5Np8PdhRzevtwVKAZyZ-42zo-NSL7AiL7XO6UU',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCjPirRWozB5HkWHKosOX6mN5JN6G-k6EdVzE0pRt8jhNsKZttk4KzCYrhgS_yV0_pVfIimTOSLxQ9NycLb-RjdJlzzbwGF2eVOdof_LVx-suiNwjfs3zKzhVxLVKIH35oizUppx02mNkHTaSbaLVcEeoqTQEoDbU6H8_KpkQAAZ5QCSh7X235Vvg8bYicGliuBgucF2KUsN6kqq_BZM2PJqHKu2TxeZ8SWI2w-sN2FRVikz-qj90I',
         desc: 'Ayam cincang dimasak dengan cabai rawit merah dan daun jeruk wangi bagi pencinta pedas.'
       },
       {
@@ -770,7 +770,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         badge: 'Vitamin C',
         featured: false,
         available: true,
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCuPLlcL9ACeVpeaKZd4uVj1f6WoZWctQMDiF7FaezrPIse8XVahY4Vly4TT43SrmWy5Ev8jsOxCYjdtk_wMHFNsU0S4PMZ6lvW7lV6FdkJC_0aLwu-fdTO4Tt6PpZgU7qAkzcgSTyx3lp0qLgjv9VSe1ZiWRQGycj0Ly8xLvmy3tPkLGOJjNjcCrfW38fIj-zKlqbMIEJNM_v1OMvIWiomVsjRvH_pUcjxis2McVwWcYKEFK2IkVUMlA',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrAIxIBWWS1V5lYp0OI3zNHw9UqT-ddoyUKOO-eMuBFWfHTRkPHbfiQDlXJz92-ndnKNt6GWqkw2zxADJNPVAdipB3ZAdhZsCNO08pvmAU52fQYF4y2Ao8wZp-kBw5uZzeMsGWVP0ACIRyub0WbHde_Hpxdx2FjvI6_vbq28FZX_nei4D56kQtzeqIjKextrfLpo5lH-g_L2hO2iUfsJ_N6lse1TbPKZYmG39vKK1_EvvoUWmggThFfLZQ',
         desc: 'Perasan jeruk pontianak segar tanpa pemanis buatan, pas untuk menetralkan rasa gurih.'
       },
       {
@@ -781,7 +781,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         badge: 'Lagi Hit',
         featured: true,
         available: true,
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDbuvg0w-NYzxHKxAgrQxklAz5oEtJ67tQ5uinZ-lSeSe7mjzl54X0lgwQ9vxzG67ESw8CWxCnUea_K7mugBa_uxykONXxhKnJJwwcVG6-2Ap0k3v0d8MpjMwTlvfLGm8cdOUX3v3RXG_325xMU2uLaGdMZxPu6JMzHaKH512AFt0Yi6yKTRMmN-EHOQiF1tXH9epembKFdfSxt4bs4dlYLaUDrsQ7t262n3EJoHQG8wlSpAEMDgrASAWXFdw',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCVlMmTCFYfXuBGYedp-NLSzfMy97VwxOuT3vmC0Ha8ab2zipi2n5aqwughpfVh6tVwYCFkNcBw9SsnvZ41Hn6w5qcrgPCZaIv1XW3WcQCWhXgAz-lPQmcsBKqK4bjda0CSn8WpBSV9T8-jlWRbDrSD_JV22xY7QS5OXAA9iQDoGmaxFKm5OP5H7l74oXR8VWLkFb1_Qnunb9_fDQ9stxUYk7Xs6RxMlVjJ9HYyX5kL8hXDqZIxH_9quGFsFQ',
         desc: 'Espresso house-blend berpadu susu segar creamy dan sirup gula aren karamel.'
       },
       {
@@ -792,7 +792,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         badge: 'Kriuk',
         featured: false,
         available: true,
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBhjJHyqviz5WPoo4ubP6sJjqd4ZYf6WMbTKlD5K5FhCM2V3D4lJ_VkVJLRDAIPx4cYaWMhHXMSDUxKY6svjg9-rkIl-mcNkEaJCY-N0IuZoIjKLV2W8PB9-7zktyQiYITDkwGT2jlApdKrCFOkKS4bQlUZTt5PblXiumdbQz7QVLtIzG_y32FLuAPxb15anJn-3cdcpQxn6ReJhNUL4bHcAMJ4hE5MNCyIzHzWe6g8EGoiqeL2RoU9Ig',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBs8LuXjuFAQlQzn3wppwGXmUn2q3q2bBxvltpSnjdVEG7ugQw0tmUTG-WO5HgQC8Qd46Nni9AYBQFTibuQ-wFUpltIpIBbewfKEpodEivCVYiOXlSdszRMqClt29RDZlxofB6dChLqLRJxdh_zOdNqT3UqOjLBCF0Nkr2BpetAYp8AP7WF8kPezb1dyZuBD83xsd9Z2Ov24_cXfxFmTGGzz9UI_Mji8Pdzc4mFIGVdinCzGuVntPSJVA',
         desc: 'Kulit pangsit renyah berisi daging ayam cincang gurih, lengkap dengan saus sambal cocol.'
       }
     ];
